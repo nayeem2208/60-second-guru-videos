@@ -8,7 +8,7 @@ Quartz, also called silicon dioxide or silica, is the main mineral in sand. Sili
 
 ## 2. The furnace: about 98% pure
 
-The quartz is mixed with a carbon source (coal, coke or even wood chips) and heated in electric arc furnaces to roughly 1,500 to 2,000 °C. The carbon pulls the oxygen away from the silicon. What comes out is *metallurgical-grade* silicon, about 98 to 99% pure. That is fine for making aluminium alloys and silicones, but far too dirty for a chip.
+The quartz is mixed with a carbon source (one plant uses dehydrated wood chips) and heated in electric arc furnaces to roughly 1,500 to 2,000 °C. The carbon pulls the oxygen away from the silicon. What comes out is *metallurgical-grade* silicon, about 98 to 99% pure. That is far too dirty for a chip.
 
 ## 3. Purifying: nine nines
 
@@ -26,7 +26,7 @@ Special saws slice the ingot into wafers less than 1 mm thick. The wafers are th
 
 ## 6. Printing with light
 
-The most detailed layers of a modern chip are printed with extreme ultraviolet (EUV) light, with a wavelength of just 13.5 nanometres, close to the X-ray range. Light shines through a pattern onto a light-sensitive coating on the wafer, a bit like developing a photo. Layer after layer, this builds the transistors and the wiring between them.
+The most detailed layers of a modern chip are printed with extreme ultraviolet (EUV) light, with a wavelength of just 13.5 nanometres, close to the X-ray range. The light carries the chip's pattern onto a light-sensitive coating on the wafer, a bit like developing a photo. Layer after layer, this builds the transistors and the wiring between them.
 
 ## 7. It takes months
 
