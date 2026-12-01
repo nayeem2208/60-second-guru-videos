@@ -10,6 +10,7 @@ New guides are added here as the videos come out. Newest first.
 
 | Date | Guide | From the video |
 |---|---|---|
+| 1 Dec 2026 | [Teach Claude once: write your first Skill](2026-12-01-claude-skills.md) | Stop re-explaining tasks to Claude (Claude Skills) |
 | 29 Nov 2026 | [How sand becomes the chip in your phone: part 2](2026-11-29-sand-to-chip.md) | How sand becomes your phone's chip |
 
 ---
