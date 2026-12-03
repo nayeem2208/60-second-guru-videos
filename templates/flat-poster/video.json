@@ -1,0 +1,17 @@
+{
+  "title": "No Visa Needed Here",
+  "theme": "midnight",
+  "size": "shorts",
+  "voice": "am_michael",
+  "pace": 1.2,
+  "music": true,
+  "captions": "bold",
+  "transition": "push",
+  "cover": "hook@0.6",
+  "defaults": "0.6",
+  "brand": {
+    "background": "#3E9FD8",
+    "accent": "#EE7A30"
+  },
+  "watermark": false
+}
