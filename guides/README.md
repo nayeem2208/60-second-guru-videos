@@ -10,6 +10,7 @@ New guides are added here as the videos come out. Newest first.
 
 | Date | Guide | From the video |
 |---|---|---|
+| 10 Dec 2026 | [Turn a Claude artifact into a Mac or Windows app](2026-12-10-claude-install-as-app.md) | Your own app, one click (Install as app) |
 | 8 Dec 2026 | [Claude Projects: set it up once, stop re-explaining yourself](2026-12-08-claude-projects.md) | Claude knows your files (keyword PROJECT) |
 | 6 Dec 2026 | [Where's your Bitcoin? Part 2: fees, confirmations and the rules nobody tells you](2026-12-06-where-is-your-bitcoin.md) | Where is your Bitcoin right now? Not in your phone |
 | 3 Dec 2026 | [Claude in Chrome: the free setup guide](2026-12-03-claude-in-chrome.md) | Stop clicking: Claude can drive your Chrome |
