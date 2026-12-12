@@ -56,15 +56,16 @@ export function headline(s, { key = [], light = false, y = 380, size = 84 } = {}
     ctx.save(); ctx.textBaseline = 'alphabetic';
     let x = 70, yy = y;
     for (const w of line) {
-      if (w.start > t + 0.02) break;
+      const spoken = w.start <= t + 0.02;
       const k = isKey(w.text);
       ctx.font = k ? `italic ${size * 1.12}px ${SERIF}` : `600 ${size}px ${SANS}`;
       const ww = ctx.measureText(w.text + ' ').width;
       if (x + ww > 870) { x = 70; yy += size * 1.15; }
-      const pop = w === line[0] && w.start < 0.05 ? 1 : Math.min(1, (t - w.start) / 0.12);
-      ctx.globalAlpha = 0.3 + 0.7 * pop;
+      // the whole sentence is there from its first word (so frame 0 reads); unspoken words are faint
+      const pop = !spoken ? 0 : w === line[0] && w.start < 0.05 ? 1 : Math.min(1, (t - w.start) / 0.12);
+      ctx.globalAlpha = spoken ? 0.3 + 0.7 * pop : 0.35;
       ctx.fillStyle = k ? (light ? '#FFE066' : C.red) : (light ? '#FFFFFF' : C.ink);
-      ctx.fillText(w.text, x, yy + (1 - pop) * 10);
+      ctx.fillText(w.text, x, yy + (spoken ? (1 - pop) * 10 : 0));
       x += ww;
     }
     ctx.restore();
