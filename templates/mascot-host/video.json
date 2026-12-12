@@ -1,0 +1,16 @@
+{
+  "title": "Mascot host sample",
+  "theme": "studio",
+  "size": "shorts",
+  "voice": "bf_emma",
+  "pace": 1.1,
+  "music": { "style": "upbeat", "volume": 0.3 },
+  "captions": false,
+  "transition": "cut",
+  "cover": "hook@0.8",
+  "defaults": "0.6",
+  "sentenceGap": 0.2,
+  "hold": 0.3,
+  "brand": { "background": "#F5F8FB", "accent": "#1E88E5" },
+  "watermark": false
+}

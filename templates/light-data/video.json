@@ -1,0 +1,16 @@
+{
+  "title": "Light data sample",
+  "theme": "studio",
+  "size": "shorts",
+  "voice": "bf_emma",
+  "pace": 1.08,
+  "music": { "style": "upbeat", "volume": 0.35 },
+  "captions": "bold",
+  "transition": "push",
+  "cover": "hook@0.6",
+  "defaults": "0.6",
+  "sentenceGap": 0.25,
+  "hold": 0.4,
+  "brand": { "background": "#FFFFFF", "accent": "#1E88E5" },
+  "watermark": false
+}

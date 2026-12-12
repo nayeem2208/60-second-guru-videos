@@ -1,0 +1,16 @@
+{
+  "title": "Light documentary sample",
+  "theme": "editorial",
+  "size": "shorts",
+  "voice": "bf_emma",
+  "pace": 1.05,
+  "music": { "style": "calm", "volume": 0.35 },
+  "captions": false,
+  "transition": "fade",
+  "cover": "hook@0.6",
+  "defaults": "0.6",
+  "sentenceGap": 0.35,
+  "hold": 0.5,
+  "brand": { "background": "#F4FAFF", "accent": "#1F4E79" },
+  "watermark": false
+}
