@@ -1,0 +1,82 @@
+# Blender 3D (test style, 23 Dec 2026)
+
+A soft "clay toy" 3D look in the channel's white and sky-blue brand, made with
+Blender in the cloud workspace (no laptop needed). The owner asked for it on
+23 Dec 2026 because most AI Reels doing well are 3D. **First test video:**
+"The slow car always catches you" (`example/`).
+
+## What it looks like
+
+- A curved white studio backdrop that fades to pale sky blue, soft area lights,
+  rounded glossy props (cars, traffic lights, bars, buttons, big extruded red or
+  white numbers).
+- The 3D host **Guru** (curly black hair, warm brown skin, sky-blue hoodie with a
+  white "60" badge) at the bottom of every shot, parented to the camera so he stays
+  in the same place. Poses `talk`, `shock`, `point`, `shrug`, `wave`; the mouth
+  opens on every spoken word, he blinks and breathes.
+- Flash shots turn the whole backdrop sky blue (the "big turn" frames).
+- The 2D layer from the mascot-host style sits on top: the building headline (DM Sans
+  with red italic serif key words, size 66), the mono top strip with a counter and
+  progress ring, and red rubber stamps.
+- Voice: **ElevenLabs** (Samara X, British female, `eleven_v4`), one take for the
+  whole script; plus ElevenLabs sound effects (car brake, impact boom).
+
+## Pipeline
+
+1. **Script** in `script.md` as usual (scenes with markers).
+2. **Voice:** generate one ElevenLabs take of the whole narration (generations_count 1),
+   download it to `assets/narration.mp3`, and set
+   `"voice": { "provider": "recording", "src": "assets/narration.mp3" }` in video.json
+   (`pace` 1.12 speeds it up without changing pitch). `explainroo voice .` splits it
+   into scenes and writes `build/timeline.json` (scene starts, words, markers).
+3. **Blender:** a per-video `build3d.py` imports `lib3d.py`, reads `build/timeline.json`,
+   and builds one shot per scene in its own zone along X (40 m apart), with camera
+   keys per scene, the host, lip sync from the word times, and props that pop in on
+   words. Test with `--stills 0,0.3,2,...` (PNG stills in `out3d/stills/`), then
+   `--render` (frames in `out3d/frames/`, resumable: existing frames are skipped).
+4. **Clips:** `make_clips.py` cuts the frames into one 1080x1920 clip per scene
+   (`assets/clips/<scene>.mp4`).
+5. **Overlay:** `scenes.js` plays each clip full frame (`s.clip(..., { full: true })`)
+   and draws the headline, top strip, stamps, jolts and sounds on top.
+6. `explainroo check`, stills, `render`, `verify` as usual.
+
+## Setup in a fresh cloud session
+
+```bash
+uv venv -q -p 3.13 ~/bvenv
+pip download bpy --no-deps -d /tmp/bpy    # ~430 MB wheel, Blender 5.3.x for Python 3.13
+uv pip install -p ~/bvenv/bin/python /tmp/bpy/bpy-*.whl numpy
+~/bvenv/bin/python example/build3d.py --stills 0,1,3
+```
+
+## Speed and cost (2-core cloud workspace)
+
+- Cycles on CPU (Eevee needs a GPU and fails here). 540x960, 10 samples, adaptive
+  sampling, OpenImageDenoise, persistent data, 24 fps, upscaled to 1080x1920:
+  about **8 s a frame**, so a 37 s video (~890 frames) renders in **about 2 hours**.
+  Start the daily run early enough, or render the day before.
+- ElevenLabs: about 260-300 credits for a 35-40 s narration, 8 credits per sound
+  effect (Starter plan: 30,383 credits a month).
+- Claude usage: building a new video's shots is more work than a 2D video
+  (estimate 1.3-1.5x once this template exists; the first build was more).
+
+## Layout rules learned on the first test
+
+- Keep everything the viewer must read **below ~30% of the frame height**: the
+  headline and top strip live in the top 300-560 px. Big 3D numbers at about z 3.1
+  (size 1.9) in a zone, signs and plates at z 3.3 or lower, bars max ~3 m tall.
+- The camera looks at about z 1.0 from (x-5, -14, 6.2); the visible width at the
+  road is only about 6.8 m, so keep props within x-3 .. x+3.5 of the zone centre.
+  A 4 m car fills more than half the frame.
+- Keep the camera at least ~6 m high when it moves in, or the camera-parented host
+  sinks into the floor.
+- Arms hang along -Z: raising them sideways is a rotation about **Y** (left +, right -),
+  forward is a negative X rotation.
+
+## Files
+
+- `lib3d.py`: studio, lights, camera, materials, primitives (rounded boxes, capsules,
+  3D text), props (car, traffic light, road, bean figure), the host and its animation
+  helpers, render loop.
+- `example/`: the slow-car test (build3d.py, scenes.js, script.md, video.json,
+  make_clips.py) and stills.

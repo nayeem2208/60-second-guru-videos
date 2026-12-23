@@ -1,0 +1,15 @@
+{
+  "title": "The slow car always catches you (3D)",
+  "theme": "studio",
+  "size": "shorts",
+  "voice": { "provider": "recording", "src": "assets/narration.mp3" },
+  "pace": 1.12,
+  "music": { "style": "upbeat", "volume": 0.28 },
+  "captions": false,
+  "transition": "cut",
+  "cover": "hook@0.4",
+  "defaults": "0.6",
+  "hold": 0.25,
+  "brand": { "background": "#F5F8FB", "accent": "#1E88E5" },
+  "watermark": false
+}
