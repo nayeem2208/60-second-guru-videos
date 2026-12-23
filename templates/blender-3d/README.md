@@ -10,10 +10,11 @@ Blender in the cloud workspace (no laptop needed). The owner asked for it on
 - A curved white studio backdrop that fades to pale sky blue, soft area lights,
   rounded glossy props (cars, traffic lights, bars, buttons, big extruded red or
   white numbers).
-- The 3D host **Guru** (curly black hair, warm brown skin, sky-blue hoodie with a
-  white "60" badge) at the bottom of every shot, parented to the camera so he stays
-  in the same place. Poses `talk`, `shock`, `point`, `shrug`, `wave`; the mouth
-  opens on every spoken word, he blinks and breathes.
+- **No host on screen (owner, 23 Dec 2026: "no need of that boy underneath").** The
+  first test had the 3D host Guru at the bottom of every shot; from the next video the
+  subject fills the frame instead. `host()` stays in lib3d.py but is not used. Without
+  the host, aim the camera a little lower (target z about 0.3-0.6) or move it closer so
+  the props fill the lower half too, and keep readable things below the headline.
 - Flash shots turn the whole backdrop sky blue (the "big turn" frames).
 - The 2D layer from the mascot-host style sits on top: the building headline (DM Sans
   with red italic serif key words, size 66), the mono top strip with a counter and
