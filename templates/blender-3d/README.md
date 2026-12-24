@@ -74,6 +74,24 @@ uv pip install -p ~/bvenv/bin/python /tmp/bpy/bpy-*.whl numpy
 - Arms hang along -Z: raising them sideways is a rotation about **Y** (left +, right -),
   forward is a negative X rotation.
 
+## Lessons from the first no-host video (24 Dec 2026, Claude live translation)
+
+- **Speed:** on this run Cycles took ~12-13 s a frame (not 8), so a 34 s video at 24 fps
+  would have needed ~3 h. Rendering every other frame (`--render --step 2`, 8 samples)
+  and filling the gaps with the previous frame (`fill_frames.py` in that video's folder)
+  took 75 min for 409 frames; the 3D moves at 12 fps under a 24 fps 2D layer and still
+  reads fine. Measure the first 10 frames and switch to `--step 2` if it's over ~9 s a frame.
+  Don't run explainroo stills/checks while Blender renders: both fight for the 2 cores.
+- **No-host camera:** a straight-on camera (camera x = target x) about 8 m back at
+  z 4.0, looking at z 2.3, fills the frame below the headline. The visible width at the
+  subjects is only ~4.4 m, so keep props within about x-2 .. x+2.2 of the zone centre
+  (two bean figures at x-1.3 and x+1.7, speech bubbles max ~2 m wide, 3D words size ~1.0).
+- `jolt()` in lib3d takes the camera's *current* location as its base, which is the
+  last key you set, not the pose at that time; that video's build3d.py redefines it to
+  `frame_set(t)` first and use the evaluated position.
+- A flat cylinder scaled up as a "sound ring" turns into a solid disc; use a torus or
+  thin outline if you want rings.
+
 ## Files
 
 - `lib3d.py`: studio, lights, camera, materials, primitives (rounded boxes, capsules,
