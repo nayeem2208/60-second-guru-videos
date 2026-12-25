@@ -99,3 +99,16 @@ uv pip install -p ~/bvenv/bin/python /tmp/bpy/bpy-*.whl numpy
   helpers, render loop.
 - `example/`: the slow-car test (build3d.py, scenes.js, script.md, video.json,
   make_clips.py) and stills.
+
+## Lessons from the stitches video (25 Dec 2026)
+
+- One big upright prop (a 4.2 x 3.4 m rounded "skin" slab) straight in front of a camera at
+  about d 7, z 4.2, looking at z 2.6 fills the frame below the headline from frame 0 with no host.
+  Raising the camera target (tz 2.4-2.6) pushes the props lower in the frame, away from the headline.
+- `capsule()` grows along local -Z from its origin; rotated (0, 90°, 0) it runs toward -X, so put
+  the origin at the right end of a horizontal stitch or bar.
+- Keep 3D words at size ~0.75 (CATGUT at 0.95 was cut off at the sides of the 4.4 m view).
+- `--step 2` at 8 samples ran ~11 s a frame on the light scenes and ~15 s on the end scenes;
+  431 frames took 84 min. Starting the render ~15 min after the run starts leaves time for posting at 8:00.
+- `primitive_torus_add` works in the bpy module for rings; `_finish` must be imported by name
+  (`from lib3d import _finish`), because `import *` skips underscore names.

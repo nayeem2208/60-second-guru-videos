@@ -1,0 +1,15 @@
+"""Cut the Blender frame sequence into one 1080x1920 clip per scene (for s.clip)."""
+import json, subprocess, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+TL = json.load(open(os.path.join(HERE, 'build/timeline.json')))
+FPS = 24
+FR = os.path.join(HERE, 'out3d/frames')
+os.makedirs(os.path.join(HERE, 'assets/clips'), exist_ok=True)
+for s in TL['scenes']:
+    a = int(round(s['start'] * FPS)) + 1
+    n = int(round(s['dur'] * FPS))
+    out = os.path.join(HERE, f"assets/clips/{s['id']}.mp4")
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-framerate', str(FPS), '-start_number', str(a), '-i', os.path.join(FR, '%05d.png'),
+                    '-frames:v', str(n), '-vf', 'scale=1080:1920:flags=lanczos', '-c:v', 'libx264', '-preset', 'veryfast',
+                    '-crf', '17', '-pix_fmt', 'yuv420p', out], check=True)
+    print(s['id'], a, n)
