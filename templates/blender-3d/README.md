@@ -112,3 +112,29 @@ uv pip install -p ~/bvenv/bin/python /tmp/bpy/bpy-*.whl numpy
   431 frames took 84 min. Starting the render ~15 min after the run starts leaves time for posting at 8:00.
 - `primitive_torus_add` works in the bpy module for rings; `_finish` must be imported by name
   (`from lib3d import _finish`), because `import *` skips underscore names.
+
+## Cinematic style v2 (26 Dec 2026, owner: "improve the animation, update its details and style")
+
+The owner asked for a less basic look, like the 3D fact Shorts that do well (reference: The Fact
+Flow's Jeddah Tower vs Burj Khalifa Short, a showdown question answered at the end). First video in
+this look: "Regular or premium?" (`examples-2026-12-26-premium-fuel-cinematic/build3d.py`).
+
+- **Real places, not a white studio:** Nishita sky at golden hour (sun elevation ~9°, background
+  strength 0.25) + a warm sun lamp (3.2) + a cool sky-fill sun (0.6); a huge asphalt ground plane
+  with a noise texture; set pieces built from rounded boxes (fuel station canopy, pumps with glowing
+  buttons, road lane marks, a dark "engine room" box for close-ups).
+- **Colour:** AgX view transform with the "AgX - Punchy" look. AgX washes out very bright emission
+  (an orange fire ball at strength 8 rendered pale pink); keep emission at 2-4 and add a 2D colour
+  flash on top for explosions.
+- **Camera:** low angles (z 0.6-2 m) close to the subject (d 3.5-6 m), depth of field
+  (f/2.2, focus_distance keyed per shot), a car passing right in front of the lens works well.
+  Zones are 80 m apart so the next set doesn't show in the background.
+- **Cars:** `sedan()` in that build (metallic clear-coat paint, tinted glass cabin, chrome rims,
+  glowing head/tail lights, spinning wheels via `spin_wheels`). Side-on shots of two cars in
+  parallel lanes hide the far car: angle the camera ~30° or stagger them.
+- **Words:** keep 3D text to one or two key numbers (93, 87, $2.1B); everything else goes in the 2D
+  layer (headline, stamps). Use `light: true` for the headline only on dark shots.
+- **Speed:** ~11 s a frame at 540x960, 8 samples, `--step 2`: 506 frames in 84 min for a 42 s video.
+  A still with scene build takes ~12 s, so a 7-still check costs under 2 min.
+- **Hook:** a showdown question the viewer can answer only at the end ("Regular or premium? ... does
+  it make your car any faster?"), with the two rivals on screen at frame 0 and a VS stamp at 0.22 s.
