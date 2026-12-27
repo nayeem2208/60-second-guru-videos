@@ -138,3 +138,20 @@ this look: "Regular or premium?" (`examples-2026-12-26-premium-fuel-cinematic/bu
   A still with scene build takes ~12 s, so a 7-still check costs under 2 min.
 - **Hook:** a showdown question the viewer can answer only at the end ("Regular or premium? ... does
   it make your car any faster?"), with the two rivals on screen at frame 0 and a VS stamp at 0.22 s.
+
+## Lessons from the leg-bounce video (27 Dec 2026, indoor cinematic)
+
+- **Indoor set:** a room is just a wood floor (wave texture, coat 0.4) and one back wall with a glowing
+  window panel, lit by a warm sun + cool fill; a sky-blue wall makes the "weird part" / result shots.
+  Make the floor deep (34 m, centred at y -4) or a wide camera sees its front edge.
+- **Seated legs at 2x size** (`leg()` / `seat_set()` in that build): thigh capsule along +X, shin from a
+  knee empty, sneaker; a bounce is the hip empty rotating -7° about Y with the knee counter-rotated.
+  Camera ~2.5-2.9 m away at z 0.9 looking at z 1.15-1.2 fills the frame below the headline.
+- **Pushing things down in frame = raise the camera target (tz)**, not lower it. 3D words close to a
+  close camera must sit at about z 1.5 or lower or they land in the headline zone.
+- **X-ray look:** Principled Alpha 0.22 + a little emission, with `transparent_max_bounces` 6; glowing red
+  capsules inside as arteries, flattened spheres as blood cells keyed along a path every 0.12 s.
+- **Speed:** ~13 s a frame at 8 samples, `--step 2`: 450 frames in ~100 min. The cloud container
+  restarted once mid-render and killed the nohup job; rerunning the same `--render --step 2` command
+  resumed from the existing frames (check the last PNG ends in IEND first).
+- Stamps stay on screen until the scene ends: give a later stamp in the same scene its own y.
