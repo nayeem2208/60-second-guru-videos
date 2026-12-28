@@ -155,3 +155,17 @@ this look: "Regular or premium?" (`examples-2026-12-26-premium-fuel-cinematic/bu
   restarted once mid-render and killed the nohup job; rerunning the same `--render --step 2` command
   resumed from the existing frames (check the last PNG ends in IEND first).
 - Stamps stay on screen until the scene ends: give a later stamp in the same scene its own y.
+
+## Lessons from the Mars orbiter video (28 Dec 2026, space set)
+
+- **Starfield world:** a Voronoi texture (scale 60) on the world's Generated coordinates, `Distance < 0.09`
+  mixed into a near-black navy, with the star colour at strength ~14. At scale 180 / 0.035 the stars were
+  sub-pixel and vanished.
+- **Metal in space renders black:** fully metallic gold foil has nothing to reflect against a dark sky. Use
+  metallic ~0.45, roughness 0.35 and a tiny emission (0.12) so the probe still reads as gold.
+- **Planets:** a noise texture into a 3-stop colour ramp plus a bump gives a good Mars; an Alpha 0.12 sphere
+  ~4% larger makes the atmosphere glow. Altitude rings = thin emissive tori around the planet centre.
+- **Speed:** dark space shots ~9 s a frame; a planet filling the frame with the transparent atmosphere
+  shell ~16 s; sky-blue sets ~13 s. 510 frames (`--step 2`) took ~95 min.
+- With the camera target at z ~2.6-3.4 (8 m back) the props sit below the headline; at z ~1.8 the 3D
+  year/number landed inside the headline zone.
