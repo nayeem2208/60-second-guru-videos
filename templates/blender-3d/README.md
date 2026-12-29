@@ -1,5 +1,9 @@
 # Blender 3D (test style, 23 Dec 2026)
 
+> **Owner rules, 29 Dec 2026:** (1) **No text inside the 3D render.** Words, numbers, YES / NO buttons, labels and stamps all go in the
+> 2D layer (scenes.js); older notes below about extruded 3D numbers and 3D buttons are replaced by this. (2) **Fun first:** open on a
+> comic beat and explain with light gags (see the playbook's "Fun first" section): props squash, wobble, bonk and react.
+
 A soft "clay toy" 3D look in the channel's white and sky-blue brand, made with
 Blender in the cloud workspace (no laptop needed). The owner asked for it on
 23 Dec 2026 because most AI Reels doing well are 3D. **First test video:**
@@ -169,3 +173,24 @@ this look: "Regular or premium?" (`examples-2026-12-26-premium-fuel-cinematic/bu
   shell ~16 s; sky-blue sets ~13 s. 510 frames (`--step 2`) took ~95 min.
 - With the camera target at z ~2.6-3.4 (8 m back) the props sit below the headline; at z ~1.8 the 3D
   year/number landed inside the headline zone.
+
+## Lessons from the train-wheels video (29 Dec 2026, fun-first, no 3D text)
+
+- **Cute characters from primitives:** a loco from rounded boxes (deep blue `#1565C0` body, deep red `#B5121B` nose; AgX turns
+  `#E0261C` salmon-pink) with googly eyes (white spheres + black pupil spheres on an empty whose location is keyed so the eyes dart
+  around). A giant red steering wheel (torus + spokes) on a column in front of the cab is the opening gag; `squash()` (scale keys
+  1.2/0.75 then settle) on its pop sells the bonk.
+- **Cone wheels:** `primitive_cone_add` with radius1 = the fat (inside) radius, rotated `(0, 90° * side, 0)` so the fat end faces
+  the track centre on both wheels (the opposite sign puts the fat end outside, which is wrong). Exaggerate for the reveal
+  (0.78 / 0.30, width 0.5) and swap from a near-cylinder wheelset with a pop and a boing.
+- **Loop track:** two thin tori for rails, a flattened torus for ballast, radial sleepers; things that go round it are children of a
+  pivot empty at the loop centre (rotate the pivot; a child at +X facing -Y moves forward when the angle decreases).
+- **Framing without a host:** for a small loco, camera ~3.5 m away at z 1.1-1.2 looking at z 2.1 fills the frame; for loop shots
+  pull back to 9-15 m and 4.5-5.5 m high or the train crops.
+- **Look pass (owner's 10-technique checklist, 29 Dec 2026):** see "LOOK PASS" at the end of that build3d.py. Grass tufts and trees are
+  joined meshes made in code and instanced with `bpy.data.objects.new(name, src.data)` (shared mesh = instancing); signal posts
+  with emissive lamps; wave-texture wood and noise-bump scratches; a mirror floor (roughness 0.04) for planar reflection;
+  `render.use_motion_blur` (shutter 0.5); height fog = four big vertical alpha cards whose alpha fades with the Generated Y
+  coordinate (needs `cycles.transparent_max_bounces` ≥ 8, or the stacked cards render black). Bloom and the grade are an
+  ffmpeg filter in make_clips.py (do the bloom in RGB with `format=gbrp`: blending in YUV turned everything magenta).
+  Cost: ~10 s a frame at 8 samples, about the same as before.
