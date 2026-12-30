@@ -194,3 +194,21 @@ this look: "Regular or premium?" (`examples-2026-12-26-premium-fuel-cinematic/bu
   coordinate (needs `cycles.transparent_max_bounces` ≥ 8, or the stacked cards render black). Bloom and the grade are an
   ffmpeg filter in make_clips.py (do the bloom in RGB with `format=gbrp`: blending in YUV turned everything magenta).
   Cost: ~10 s a frame at 8 samples, about the same as before.
+
+## Lessons from the potato-chips video (30 Dec 2026, story topic, object characters)
+
+- **Story topics without people on screen:** the characters are objects with googly eyes: a top hat with a moustache and monocle
+  (the fussy diner), a chef's hat (the chef), a potato. They react (shake "no", jump with hearts, faint) and nobody real is drawn.
+- **Two camera keys must be at least ~2 frames apart.** `cam_key` at ttake-0.12 and ttake-0.1 landed on the same frame, so the
+  later key overwrote the hold and the camera slid across three sets for 2 s. After all keys the build sets the camera's
+  keyframes to LINEAR (Bezier handles overshoot right after a cut).
+- **Key the first camera pose of a scene at the scene start**, not at the first word: when the first key sat ~0.4 s in, the
+  camera slid across the cut. fix_cuts.py now also holds the first clean frame there.
+- **AgX turns golden yellow to salmon:** chips at `#D9860A`-`#FFC21A` still rendered pinkish; go darker and more orange
+  (`#B85E00`-`#F2A900`) and expect warm-pink anyway. An emissive oil disc set inside a pot rim doesn't read; put glowing things in view.
+- **Headline backing:** a soft white gradient panel (`backing()` in scenes.js) behind the top strip and headline keeps it readable
+  over sky and busy sets (the owner's note on the 29 Dec video). Stamps take `dur` so a stamp leaves before the next one.
+- **Mirror lake:** a plane with roughness 0.03 / metallic 0.6 under a house on a shore reflects it cleanly (planar reflection);
+  the camera 30 m back at z 2.5 frames the whole house below the headline.
+- **Speed:** ~15 s a frame at 8 samples with motion blur (`--step 2`): 543 frames in 2 h 20 min for a 45 s video. Story videos at
+  45 s are the limit for the 4:43 am start.
