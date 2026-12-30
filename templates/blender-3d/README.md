@@ -219,3 +219,17 @@ this look: "Regular or premium?" (`examples-2026-12-26-premium-fuel-cinematic/bu
   the camera 30 m back at z 2.5 frames the whole house below the headline.
 - **Speed:** ~15 s a frame at 8 samples with motion blur (`--step 2`): 543 frames in 2 h 20 min for a 45 s video. Story videos at
   45 s are the limit for the 4:43 am start.
+
+## Lessons from the Claude 3D Builds video (made 30 Dec for 31 Dec 2026, owner's blue references, characters)
+
+- **Models from the owner's references:** `references/2026-12-31-claude-3d-builds/models.py` (guy at a desk, cat-eared robot, holographic
+  house, chubby bird, one-eyed monster, 3D printer, bedroom room, desk, chair, laptop, lamp, plants). build3d.py loads it with `exec`
+  (everything before its own test shots) so the models are shared, not copied.
+- **Explainroo couldn't match one ElevenLabs take** (every scene "0% confirmed") although the audio was fine. Cutting the take into one
+  file per scene at the ElevenLabs word times (`assets/narration/<scene>.mp3`, `"src": "assets/narration/"`) fixed it at once.
+- **Don't leave a scene empty while the build is pending:** a glowing translucent "blueprint" of the house (Alpha 0.28 + emission),
+  a chat bubble and a sketch card fill the 5 s before the floors drop in. Re-render just a scene with `--render --step 2 --from N --to M`
+  after deleting its frames.
+- **Readability (owner, 30 Dec):** dark panel rgba(12,22,52,0.78) behind the headline (h 310), white text, unspoken words at 0.55,
+  top strip 38 px; bloom opacity 0.3, vignette PI/9, brightness +0.025.
+- **Speed:** ~14.6 s a frame (24 samples in the lib, overridden to 8; 540x960, motion blur): 461 frames in 1 h 51 min for 38 s.

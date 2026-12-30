@@ -10,6 +10,7 @@ New guides are added here as the videos come out. Newest first.
 
 | Date | Guide | From the video |
 |---|---|---|
+| 31 Dec 2026 | [Claude 3D Builds: turn an idea into a 3D model](2026-12-31-claude-3d-builds.md) | Doodle to 3D (keyword BUILD) |
 | 24 Dec 2026 | [Claude live translation: talk to anyone with one phone](2026-12-24-claude-live-translation.md) | Claude translates out loud (keyword TRANSLATE) |
 | 10 Dec 2026 | [Turn a Claude artifact into a Mac or Windows app](2026-12-10-claude-install-as-app.md) | Your own app, one click (Install as app) |
 | 8 Dec 2026 | [Claude Projects: set it up once, stop re-explaining yourself](2026-12-08-claude-projects.md) | Claude knows your files (keyword PROJECT) |
