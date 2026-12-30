@@ -233,3 +233,17 @@ this look: "Regular or premium?" (`examples-2026-12-26-premium-fuel-cinematic/bu
 - **Readability (owner, 30 Dec):** dark panel rgba(12,22,52,0.78) behind the headline (h 310), white text, unspoken words at 0.55,
   top strip 38 px; bloom opacity 0.3, vignette PI/9, brightness +0.025.
 - **Speed:** ~14.6 s a frame (24 samples in the lib, overridden to 8; 540x960, motion blur): 461 frames in 1 h 51 min for 38 s.
+
+## Motion v2: lifelike movement (owner, 30 Dec 2026: "no life, no flow, everyone will say this is an AI video")
+
+- Render EVERY frame at 24 fps (`--render`, no `--step 2`): ~13-15 s a frame, ~3.3 h for 38 s. Videos are made a day ahead now.
+- `lib_anim.py`: `Cam.pose(t, loc, target, cut=True)` (eased moves; holds CONSTANT to the frame before a cut), `Cam.handheld()`
+  (noise modifiers), `breathe`, `blink` (scale an eyes empty in z), `hover`, `hop` (stretch on take-off, squash on landing),
+  `pop_in`, `fly_arc` (arc + spin + landing squash), `orbit`, `spin_forever` (the only linear keys).
+- Put each character's model under a "flight" empty (`X_f`) and animate path on the empty, idle life on the model, so keys don't fight.
+- `guy_rig()` in references/2026-12-31-claude-3d-builds/models.py: pivots root / torso / head / eyes / brows / mouth / sh_L / el_L / sh_R / el_R.
+  Arms hang along -Z: side raise = shoulder Y rotation (left +, right -), forward = negative X, elbow bend = Y (left +, right -).
+  Poses used: relaxed (sh -35 fwd, el -55), surprise (sh Y ±120, el ±35), hand on head (L sh (-15, 130), el (0, 113)),
+  pointing (R sh (-20, -82), el -8), wave (R sh (-10, -150), el swinging -5 .. -45 every 0.28 s).
+- fix_cuts.py v2 replaces only the cut frame with the next one (the old version froze ~4 frames at every cut, a visible hitch at 24 fps).
+- Preview motion before the full render: every frame of the first 3 s at 270x480, 3 samples (~2.5 s a frame), tiled every 3rd frame.

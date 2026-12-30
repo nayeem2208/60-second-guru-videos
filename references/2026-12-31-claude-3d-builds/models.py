@@ -216,6 +216,73 @@ def guy(loc):
     return root
 
 
+def guy_rig(loc):
+    """The same guy, rigged for animation (owner, 30 Dec: the movement needs life). Returns a dict of pivots:
+    root, torso (breathing, lean), head (turn/tilt), eyes (blink: scale z), brows, mouth (open: scale), and for each
+    arm sh_L/sh_R (shoulder) and el_L/el_R (elbow). Arms hang along -Z at rest: side raise = shoulder Y rotation
+    (left +, right -), forward = negative X; elbow bend in the arm plane = Y rotation (left +, right -)."""
+    root = empty('gr', loc)
+    # legs, seated (static)
+    for sx, kx, fx in ((-1, -0.5, -0.75), (1, 0.45, 0.85)):
+        hip = (sx * 0.25, -0.1, 1.15); knee = (kx, -0.95, 1.15); foot = (fx, -1.2, 0.2)
+        limb(f'gr_thigh{sx}', hip, knee, 0.21, PANTS, parent=root)
+        limb(f'gr_shin{sx}', knee, foot, 0.18, PANTS, parent=root)
+        sh = empty(f'gr_shoe{sx}', (foot[0], foot[1] - 0.12, 0.12), parent=root)
+        rbox(f'gr_sh{sx}', (0.34, 0.6, 0.22), RED, (0, 0, 0.0), bevel=0.1, parent=sh)
+        rbox(f'gr_sole{sx}', (0.36, 0.62, 0.08), WHITE, (0, 0, -0.1), bevel=0.03, parent=sh)
+        rbox(f'gr_toe{sx}', (0.3, 0.2, 0.12), WHITE, (0, -0.22, 0.02), bevel=0.05, parent=sh)
+        rbox(f'gr_lace{sx}', (0.2, 0.25, 0.04), WHITE, (0, -0.05, 0.12), bevel=0.01, parent=sh)
+    sphere('gr_hips', 0.5, PANTS, (0, 0.05, 1.12), scale=(1.0, 0.8, 0.5), parent=root, seg=24)
+    # torso pivot at the hips
+    T0 = (0, 0.05, 1.15)
+    torso = empty('gr_torso', T0, parent=root)
+    def P(x, y, z):  # world-ish offsets -> local to torso
+        return (x - T0[0], y - T0[1], z - T0[2])
+    sphere('gr_torsoM', 0.62, HOOD, P(0, 0.05, 1.65), scale=(1.0, 0.75, 1.15), parent=torso, seg=40)
+    torus('gr_hood', 0.34, 0.12, HOOD, P(0, 0.15, 2.28), rot=(D(70), 0, 0), parent=torso)
+    for sx in (-1, 1):
+        limb(f'gr_str{sx}', P(sx * 0.1, -0.45, 2.05), P(sx * 0.12, -0.52, 1.7), 0.015, WHITE, parent=torso)
+        sphere(f'gr_tip{sx}', 0.03, WHITE, P(sx * 0.12, -0.52, 1.68), parent=torso, seg=10)
+    rbox('gr_pocket', (0.6, 0.06, 0.28), HOOD, P(0, -0.5, 1.4), bevel=0.06, parent=torso)
+    # head pivot at the neck
+    H0 = (0, 0.0, 2.25)
+    head = empty('gr_head', P(*H0), parent=torso)
+    def Q(x, y, z):
+        return (x - H0[0], y - H0[1], z - H0[2])
+    cyl('gr_neck', 0.13, 0.25, SKIN, Q(0, 0.0, 2.25), parent=head, seg=24)
+    sphere('gr_skull', 0.36, SKIN, Q(0, -0.05, 2.62), scale=(0.95, 0.95, 1.08), parent=head, seg=48)
+    sphere('gr_jaw', 0.28, SKIN, Q(0, -0.12, 2.47), scale=(0.95, 0.9, 0.8), parent=head, seg=32)
+    eyes = empty('gr_eyes', Q(0, -0.37, 2.66), parent=head)
+    brows = empty('gr_brows', Q(0, -0.36, 2.79), parent=head)
+    for sx in (-1, 1):
+        sphere(f'gr_ear{sx}', 0.08, SKIN, Q(sx * 0.35, -0.02, 2.6), scale=(0.5, 0.8, 1.1), parent=head, seg=16)
+        sphere(f'gr_eyew{sx}', 0.065, WHITE, (sx * 0.13, 0.01, 0), scale=(1.0, 0.5, 1.2), parent=eyes, seg=16)
+        sphere(f'gr_eye{sx}', 0.04, BLACK, (sx * 0.135, -0.02, 0), scale=(1.0, 0.5, 1.2), parent=eyes, seg=16)
+        sphere(f'gr_glint{sx}', 0.012, GLOWW, (sx * 0.125, -0.04, 0.02), parent=eyes, seg=8)
+        rbox(f'gr_brow{sx}', (0.13, 0.03, 0.03), HAIR, (sx * 0.13, 0, 0), rot=(0, D(-14 * sx), 0), bevel=0.01, parent=brows)
+        sphere(f'gr_cheek{sx}', 0.05, M(f'gblush{sx}', '#F08A7A', 0.6), Q(sx * 0.22, -0.32, 2.52), scale=(1.2, 0.3, 0.8), parent=head, seg=12)
+    sphere('gr_nose', 0.04, SKIN, Q(0, -0.4, 2.58), scale=(0.8, 0.9, 1.0), parent=head, seg=12)
+    mouth = empty('gr_mouth', Q(0, -0.36, 2.43), parent=head)
+    sphere('gr_mouthM', 0.09, M('gmouth', '#5A1620', 0.5), (0, 0, 0), scale=(1.1, 0.35, 0.8), parent=mouth, seg=20)
+    sphere('gr_tongue', 0.05, PINK, (0, -0.03, -0.03), scale=(1.1, 0.3, 0.6), parent=mouth, seg=12)
+    for i, (x, y, z, r, s) in enumerate(((-0.15, 0.0, 2.95, 0.22, (1.2, 1.1, 0.8)), (0.15, -0.02, 2.97, 0.23, (1.2, 1.1, 0.85)), (0.0, -0.22, 2.95, 0.2, (1.5, 0.7, 0.75)),
+                                        (-0.32, 0.05, 2.8, 0.15, (0.7, 1.1, 1.2)), (0.32, 0.05, 2.82, 0.15, (0.7, 1.1, 1.2)), (0.0, 0.18, 2.8, 0.3, (1.15, 0.9, 1.0)),
+                                        (-0.08, -0.3, 2.86, 0.12, (1.4, 0.6, 0.6)), (0.2, -0.28, 2.84, 0.11, (1.2, 0.6, 0.7)), (0.05, 0.05, 3.12, 0.13, (1.4, 1, 0.6)))):
+        sphere(f'gr_hair{i}', r, HAIR, Q(x, y, z), scale=s, parent=head, seg=24)
+    rig = {'root': root, 'torso': torso, 'head': head, 'eyes': eyes, 'brows': brows, 'mouth': mouth}
+    # arms: shoulder pivot -> upper arm along -Z (0.5) -> elbow pivot -> forearm along -Z (0.45) -> hand
+    for side, sx in (('L', -1), ('R', 1)):
+        sh = empty(f'gr_sh{side}', P(sx * 0.55, 0.02, 1.95), parent=torso)
+        limb(f'gr_uarm{side}', (0, 0, 0), (0, 0, -0.5), 0.16, HOOD, parent=sh)
+        el = empty(f'gr_el{side}', (0, 0, -0.5), parent=sh)
+        limb(f'gr_farm{side}', (0, 0, 0), (0, 0, -0.42), 0.13, HOOD, parent=el)
+        sphere(f'gr_cuff{side}', 0.12, HOOD, (0, 0, -0.42), scale=(1, 1, 0.6), parent=el, seg=16)
+        hand = sphere(f'gr_hand{side}', 0.11, SKIN, (0, 0, -0.53), scale=(0.9, 0.8, 1.0), parent=el, seg=16)
+        limb(f'gr_thumb{side}', (sx * -0.06, -0.05, -0.5), (sx * -0.1, -0.1, -0.58), 0.03, SKIN, parent=el)
+        rig[f'sh_{side}'] = sh; rig[f'el_{side}'] = el
+    return rig
+
+
 def robot(name, loc, s=1.0):
     """White-and-blue cat-eared robot sidekick (robot-sidekick.png)."""
     root = empty(name, loc)
