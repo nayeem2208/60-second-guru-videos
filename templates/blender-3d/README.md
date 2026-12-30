@@ -1,5 +1,12 @@
 # Blender 3D (test style, 23 Dec 2026)
 
+> **Owner rules, 30 Dec 2026 (top priority):** (1) **Check the final mp4 before posting**: look at frames of out/video.mp4 every 0.25 s
+> and around every cut for glitches, and make sure every word is readable (the 30 Dec video was too bright behind the text: no
+> blown-out walls behind the headline, light bloom, a dark panel with white text over bright shots). (2) **Detailed, natural 3D, not a
+> children's cartoon:** texture and colour variation on every object (a potato gets a lumpy displaced shape, eye spots, speckles,
+> patchy colour, dirt in crevices), imperfect shapes, small real-world props, and proper key / fill / rim lighting with a darker
+> background. Details in the playbook's "Owner's notes from 30 Dec 2026".
+>
 > **Owner rules, 29 Dec 2026:** (1) **No text inside the 3D render.** Words, numbers, YES / NO buttons, labels and stamps all go in the
 > 2D layer (scenes.js); older notes below about extruded 3D numbers and 3D buttons are replaced by this. (2) **Fun first:** open on a
 > comic beat and explain with light gags (see the playbook's "Fun first" section): props squash, wobble, bonk and react.
