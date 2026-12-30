@@ -11,3 +11,5 @@ The owner sent these on 30 Dec as the look and objects for the 31 Dec video. Bui
 | laptop-phone.png | Laptop and phone models (blue, rounded) |
 | bedroom-workspace.png | The room: white walls, blue furniture, desk lamp, shelves with books, plants, window with blinds and city skyline, orange accents (pillow, backpack) |
 | office-style.jpg, street-market-style.jpg | Overall palette and light: white + royal blue + orange accents, soft blue shadows, sunlight streaks |
+
+models.py builds all of these in Blender (guy, chair, desk, laptop, phone, lamp, room, robot, holographic house, bird, monster, printer); preview-hero.png and preview-cast.png are its renders (30 Dec, shown to the owner). Start the 31 Dec build3d.py from these functions.
