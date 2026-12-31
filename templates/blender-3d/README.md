@@ -247,3 +247,28 @@ this look: "Regular or premium?" (`examples-2026-12-26-premium-fuel-cinematic/bu
   pointing (R sh (-20, -82), el -8), wave (R sh (-10, -150), el swinging -5 .. -45 every 0.28 s).
 - fix_cuts.py v2 replaces only the cut frame with the next one (the old version froze ~4 frames at every cut, a visible hitch at 24 fps).
 - Preview motion before the full render: every frame of the first 3 s at 270x480, 3 samples (~2.5 s a frame), tiled every 3rd frame.
+
+## Lessons from the Eiffel Tower video (made 31 Dec 2026 for 1 Jan 2027, first "How was it built?" cinematic story)
+
+- **Blender 5 keys inherit the previous key's interpolation.** After `Cam.pose(..., cut=True)` sets a CONSTANT hold key,
+  every later camera key was CONSTANT too, so every shot after the first cut was a frozen camera (this probably hit the
+  31 Dec Claude video as well). build3d.py now re-eases all camera location/rotation keys at the end (BEZIER, auto-clamped)
+  except the hold frames `F(cut) - 1`, and gives the first key of each shot flat FREE handles so the move eases in.
+  Check with a quick script that prints the camera position at a few frames inside a shot before rendering.
+- **Lens / focus / f-stop keys must be stepped (CONSTANT).** With Bezier they drift toward the next shot's value during the
+  whole shot (the catch shot went blurry as focus slid from 17 m to the watch's 0.6 m). Only touch fcurves whose
+  data_path is `lens` / `dof.focus_distance` / `dof.aperture_fstop`: in Blender 5 the camera object and its data can share
+  one action, so `fcurves(cam.data)` also returns the object's location curves.
+- `visible(obj, 0, ...)` in lib3d hides the object for the whole video (both frame-1 keys are skipped). For things visible
+  from frame 1 use `hide_keys(o, [(1, False), (F(t_off), True)])`.
+- `joined()` must apply rotation/scale after `bpy.ops.object.join()` (and make shared meshes single-user first), or every
+  instance of the joined mesh inherits the first part's scale (girders came out 11x too wide).
+- Two coplanar surfaces (a 700 m ground box and a set's floor both with their top at z 0) rendered pure black.
+- Low golden-hour sun: interior walls behind a set cast huge shadows; set `visible_shadow = False` on backdrop walls.
+- Outdoor close-up sets look best against a "sky matte" card (emission gradient warm horizon to blue) instead of a flat wall.
+- The tower is a procedural lattice (one shared beam mesh, ~1,700 instances) whose members show when their height is under
+  a build-height curve H(t); a 1:22 copy of the same builder makes the tabletop model. ~9-11 s a frame at 540x960, 8 samples,
+  motion blur, every frame: 1,387 frames in ~3.5 h.
+- ElevenLabs: one take (442 credits for ~150 words). explainroo again couldn't match the single take; a Scribe transcript
+  (361 credits) gave word times to cut it per scene. Next time cut at the pauses with `silencedetect` first and only pay for a
+  transcript if that fails.

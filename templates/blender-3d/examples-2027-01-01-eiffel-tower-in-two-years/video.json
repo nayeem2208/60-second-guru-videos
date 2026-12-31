@@ -1,0 +1,29 @@
+{
+  "title": "Built in two years",
+  "theme": "studio",
+  "size": "shorts",
+  "voice": {
+    "provider": "recording",
+    "src": "assets/narration/"
+  },
+  "pace": 1.22,
+  "music": {
+    "style": "warm",
+    "volume": 0.26
+  },
+  "captions": false,
+  "transition": "cut",
+  "cover": "hook@0.4",
+  "defaults": "0.6",
+  "hold": 0.12,
+  "brand": {
+    "background": "#F5F8FB",
+    "accent": "#FF8A1F"
+  },
+  "watermark": false,
+  "heard": {
+    "Sand boxes": [
+      "Sandboxes"
+    ]
+  }
+}
