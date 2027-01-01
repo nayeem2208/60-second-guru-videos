@@ -272,3 +272,20 @@ this look: "Regular or premium?" (`examples-2026-12-26-premium-fuel-cinematic/bu
 - ElevenLabs: one take (442 credits for ~150 words). explainroo again couldn't match the single take; a Scribe transcript
   (361 credits) gave word times to cut it per scene. Next time cut at the pauses with `silencedetect` first and only pay for a
   transcript if that fails.
+
+## Lessons from the split-Earth video (made 1 Jan 2027 for 2 Jan 2027, fun-first scale what-if, male voice Anthony)
+
+- **ElevenLabs returns word times** in `creative_get_flow_run_status` (`media[0].words`), so the single take can be cut per scene
+  for free (no Scribe). explainroo's Whisper gave every hook word the same bogus time (11.26 s); patching `build/voice/hook.json`
+  with the ElevenLabs times (minus the trim, divided by `pace`) and re-running `voice` (no `--force`) fixed the timeline.
+- **Big ground planes need Object texture coordinates**: `nmat(..., obj=True)` (noise on Object coords, scale in metres). On the
+  default Generated coords a 500 m ground was one flat colour.
+- **Zones must not share ground**: a 900 m ground at one zone overlapped the next zone's ground (coplanar = black). Outdoor zones
+  are now 500 m apart with 400-500 m grounds; indoor sets are closed rooms (front wall `visible_camera = False`).
+- **A top-down camera must be under the ceiling** (the first top-down still was the ceiling); hide lamps/props that hang over the subject.
+- **Stamps and counters at y 560**, not 760: at 760 they covered the characters' faces in full-body shots.
+- Orange-segment "lunes" (bmesh sphere slice + two half-disc cut faces with an emissive layered-core material, each lune's
+  textures anchored to its own pivot) make a globe that can be sliced and fanned out.
+- Cow from primitives with a noise-mask hide (`patches()`), idle chewing / tail swish / ear flicks; a joined copy instanced ~260x is the herd.
+- **Speed:** ~21 s a frame for the indoor hook room, ~14-16 s outdoors, ~22 s in the vault sets (540x960, 8 samples, motion blur,
+  every frame): 937 frames in ~4 h 10 min. Use `setsid nohup ... & disown` so a shell timeout doesn't kill the render.
